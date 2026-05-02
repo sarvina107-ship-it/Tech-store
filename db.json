@@ -1,0 +1,144 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "MacBook Air M2",
+      "price": 1300,
+      "category": "Laptop",
+      "image": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8"
+    },
+    {
+      "id": "2",
+      "name": "MacBook Pro M3",
+      "price": 2200,
+      "category": "Laptop",
+      "image": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853"
+    },
+    {
+      "id": "3",
+      "name": "Dell XPS 15",
+      "price": 1800,
+      "category": "Laptop",
+      "image": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7"
+    },
+    {
+      "id": "4",
+      "name": "iPhone 15 Pro",
+      "price": 1200,
+      "category": "Phone",
+      "image": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+    },
+    {
+      "id": "5",
+      "name": "Samsung Galaxy S24",
+      "price": 1100,
+      "category": "Phone",
+      "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf"
+    },
+    {
+      "id": "6",
+      "name": "Google Pixel 8",
+      "price": 950,
+      "category": "Phone",
+      "image": "https://assets.asaxiy.uz/product/items/desktop/00935f9e261262027d6d65637df10ab52025041521572016824tFf9oAzLGG.jpg.webp"
+    },
+    {
+      "id": "7",
+      "name": "iPad Pro",
+      "price": 1000,
+      "category": "Tablet",
+      "image": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0"
+    },
+    {
+      "id": "8",
+      "name": "Samsung Galaxy Tab S9",
+      "price": 900,
+      "category": "Tablet",
+      "image": "https://static0.anpoimages.com/wordpress/wp-content/uploads/2023/08/samsung-galaxy-tab-s9-review-15.jpg"
+    },
+    {
+      "id": "9",
+      "name": "Apple Watch Series 9",
+      "price": 450,
+      "category": "Watch",
+      "image": "https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b"
+    },
+    {
+      "id": "10",
+      "name": "Samsung Galaxy Watch 6",
+      "price": 400,
+      "category": "Watch",
+      "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf"
+    },
+    {
+      "id": "11",
+      "name": "Sony WH-1000XM5",
+      "price": 400,
+      "category": "Headphones",
+      "image": "https://images.unsplash.com/photo-1583394838336-acd977736f90"
+    },
+    {
+      "id": "12",
+      "name": "Bose QuietComfort 45",
+      "price": 350,
+      "category": "Headphones",
+      "image": "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae"
+    },
+    {
+      "id": "13",
+      "name": "Logitech MX Master 3",
+      "price": 120,
+      "category": "Accessories",
+      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3"
+    },
+    {
+      "id": "14",
+      "name": "Mechanical Keyboard RGB",
+      "price": 180,
+      "category": "Accessories",
+      "image": "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae"
+    },
+    {
+      "id": "15",
+      "name": "Dell 4K Monitor",
+      "price": 600,
+      "category": "Monitor",
+      "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf"
+    },
+    {
+      "id": "16",
+      "name": "Samsung Curved Monitor",
+      "price": 550,
+      "category": "Monitor",
+      "image": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7"
+    },
+    {
+      "id": "17",
+      "name": "PlayStation 5",
+      "price": 700,
+      "category": "Console",
+      "image": "https://images.unsplash.com/photo-1606813907291-d86efa9b94db"
+    },
+    {
+      "id": "18",
+      "name": "Xbox Series X",
+      "price": 650,
+      "category": "Console",
+      "image": "https://images.unsplash.com/photo-1621259182978-fbf93132d53d"
+    },
+    {
+      "id": "19",
+      "name": "GoPro Hero 12",
+      "price": 500,
+      "category": "Camera",
+      "image": "https://www.cnet.com/a/img/resize/04c2e9b2a39133abc1b6d7dd52728d466182c1c1/hub/2023/09/07/23fbad81-f88c-40b3-814b-441e8d5725be/gopro-hero-12-black-10-promo.jpg?auto=webp&fit=crop&height=900&width=1200"
+    },
+    {
+      "id": "20",
+      "name": "Canon EOS R6",
+      "price": 2000,
+      "category": "Camera",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Canon_EOS_R6_Mark_II_-_by_Henry_S%C3%B6derlund_%2852546794891%29.jpg"
+    }
+  ]
+}

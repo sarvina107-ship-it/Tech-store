@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova | Premium Store</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ПЕРЕМЕННЫЕ И ОСНОВА --- */
+        :root {
+            --primary: #38bdf8;
+            --secondary: #a855f7;
+            --accent-delete: #ff0055;
+            /* Яркий неон */
+            --accent-edit: #00ff99;
+            /* Кислотный неон */
+            --bg-dark: #020617;
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-dark);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- ЧАСТИЦЫ НА ФОНЕ --- */
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* Чтобы был за контентом */
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+        }
+
+        /* --- НАВИГАЦИЯ --- */
+        /* --- ОБНОВЛЕННЫЙ УЛЬТРА-ХЕДЕР --- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            /* Эффект глубокого стекла */
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Светящаяся полоса под навигацией */
+        nav::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    var(--primary),
+                    var(--secondary),
+                    transparent);
+            box-shadow: 0 0 15px var(--primary);
+            animation: neonLine 3s linear infinite;
+        }
+
+        @keyframes neonLine {
+            0% {
+                filter: hue-rotate(0deg) brightness(1);
+            }
+
+            50% {
+                filter: hue-rotate(180deg) brightness(1.5);
+            }
+
+            100% {
+                filter: hue-rotate(360deg) brightness(1);
+            }
+        }
+
+        nav h1 {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        nav h1:hover {
+            filter: drop-shadow(0 0 15px var(--primary));
+            transform: skewX(-5deg);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav li {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            padding: 5px 0;
+            color: rgba(255, 255, 255, 0.6);
+            transition: 0.3s;
+        }
+
+        /* Анимированное подчеркивание при наведении */
+        nav li::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+            transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        nav li:hover {
+            color: #fff;
+            opacity: 1;
+        }
+
+        nav li:hover::before {
+            width: 100%;
+        }
+
+        /* Добавим кнопку "Корзина" или "Профиль" в хедер для веса */
+        .nav-extra {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .login-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--primary);
+            border-radius: 50px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            background: transparent;
+        }
+
+        .login-btn:hover {
+            background: var(--primary);
+            color: #000;
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        /* --- ГЕРОЙ-СЕКЦИЯ --- */
+        /* --- ТЕХНОЛОГИЧНЫЙ HERO --- */
+        .hero {
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Декоративная "сканирующая" линия */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Главный заголовок с эффектом свечения и разлета */
+        .hero h2 {
+            font-size: clamp(40px, 10vw, 85px);
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            /* Анимация появления */
+            animation: glitchIn 1.5s ease-out both;
+            text-shadow:
+                0.05em 0 0 rgba(255, 0, 85, 0.75),
+                -0.025em -0.05em 0 rgba(0, 255, 153, 0.75),
+                0.025em 0.05em 0 rgba(56, 189, 248, 0.75);
+        }
+
+        /* Описание с эффектом печати */
+        .hero p {
+            font-size: clamp(16px, 2vw, 22px);
+            font-weight: 300;
+            color: var(--primary);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            max-width: 800px;
+            border-right: 3px solid var(--secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0 auto;
+            /* Анимация печатной машинки */
+            animation: typing 3.5s steps(40, end), blink 0.75s step-end infinite;
+        }
+
+        /* --- АНИМАЦИИ --- */
+
+        /* Эффект появления с "глюком" */
+        @keyframes glitchIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+                filter: blur(10px);
+            }
+
+            80% {
+                opacity: 1;
+                transform: scale(1.05);
+                filter: blur(0);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Печатная машинка */
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Мигающий курсор */
+        @keyframes blink {
+
+            from,
+            to {
+                border-color: transparent;
+            }
+
+            50% {
+                border-color: var(--secondary);
+            }
+        }
+
+        /* Добавим фоновый элемент за текстом для объема */
+        .hero::after {
+            content: "TECH";
+            position: absolute;
+            font-size: 15rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.02);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- ФОРМА --- */
+        /* --- КИБЕР-ФОРМА --- */
+        .form-section {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 40px;
+            position: relative;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(25px) saturate(150%);
+            border-radius: 20px;
+            /* Тонкая неоновая рамка */
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.05);
+            overflow: hidden;
+            animation: formAppear 1s ease-out;
+        }
+
+        /* Анимация появления всей формы */
+        @keyframes formAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Декоративные уголки в стиле интерфейса будущего */
+        .form-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            border-top: 3px solid var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+
+        .form-section::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 20px;
+            height: 20px;
+            border-bottom: 3px solid var(--secondary);
+            border-right: 3px solid var(--secondary);
+        }
+
+        /* Стилизация полей ввода */
+        .form-section input {
+            width: 100%;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            /* Острые углы выглядят более технологично */
+            color: #fff;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        /* Эффект при клике на поле (Input Focus) */
+        .form-section input:focus {
+            outline: none;
+            background: rgba(56, 189, 248, 0.05);
+            border-color: var(--primary);
+            box-shadow: -5px 0 0 var(--primary);
+            /* Полоска слева при фокусе */
+            padding-left: 25px;
+            /* Текст немного сдвигается */
+        }
+
+        /* Плейсхолдеры сделаем чуть ярче */
+        .form-section input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        /* Главная кнопка формы */
+        .form-section button {
+            width: 100%;
+            padding: 18px;
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            transition: 0.5s;
+            overflow: hidden;
+        }
+
+        /* Заполнение кнопки при наведении */
+        .form-section button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: -1;
+            transition: 0.5s;
+        }
+
+        .form-section button:hover::before {
+            left: 0;
+        }
+
+        .form-section button:hover {
+            box-shadow: 0 0 30px var(--primary);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Добавим заголовок внутрь формы, если его нет */
+        .form-section h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- КАРТОЧКИ ТОВАРОВ --- */
+        .products {
+            max-width: 1400px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            padding: 40px 8%;
+        }
+
+        /* --- ОБНОВЛЕННЫЕ ИНТЕРАКТИВНЫЕ КАРТОЧКИ --- */
+        .card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            /* Изначально рамка почти прозрачная */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            cursor: pointer;
+            /* Увеличиваем время до 0.6s для эффекта "постепенности" */
+            transition:
+                transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                border-color 0.8s ease,
+                box-shadow 0.8s ease;
+
+            animation: scaleUp 0.6s ease-out both;
+        }
+
+        /* Эффект при наведении */
+        .card:hover {
+            /* Карточка плавно идет вверх */
+            transform: translateY(-15px);
+
+            /* Рамка постепенно окрашивается в голубой неон */
+            border-color: var(--primary);
+
+            /* Свечение: сначала мягкая тень, потом яркий внешний и внутренний неон */
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.6),
+                /* Глубокая тень */
+                0 0 25px rgba(56, 189, 248, 0.4),
+                /* Внешнее сияние */
+                inset 0 0 15px rgba(56, 189, 248, 0.2);
+            /* Внутреннее свечение */
+        }
+
+        /* Картинка внутри тоже оживает постепенно */
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: brightness(0.8) grayscale(0.2);
+            /* Изначально чуть тусклая */
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+            filter: brightness(1.1) grayscale(0);
+            /* Становится яркой и цветной */
+        }
+
+        /* Декоративная неоновая нить сверху (появляется из центра) */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+            transition: 0.6s ease;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .card:hover::after {
+            width: 80%;
+            /* Расползается в стороны при наведении */
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Блик на карточке */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.6s;
+            z-index: 1;
+        }
+
+        .card:hover::before {
+            left: 150%;
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .card:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .card-body {
+            padding: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-body h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .price {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* --- ЯРКИЕ КНОПКИ --- */
+        /* --- КНОПКИ КАРТОЧЕК (CYBER-STYLE) --- */
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            font-weight: 800;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            position: relative;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+            /* Косой срез */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #fff;
+        }
+
+        /* --- КНОПКА DELETE (ЯДОВИТЫЙ РОЗОВЫЙ) --- */
+        .delete {
+            background: #ff0055;
+            box-shadow: -5px 5px 0px #880033;
+            /* Смещение тени для объема */
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        .delete:hover {
+            background: #ff2a77;
+            transform: translateY(-3px) translateX(3px);
+            box-shadow: -8px 8px 20px rgba(255, 0, 85, 0.6);
+            filter: brightness(1.2);
+        }
+
+        .delete:active {
+            transform: translateY(0) translateX(0);
+            box-shadow: -2px 2px 0px #880033;
+        }
+
+        /* --- КНОПКА EDIT (КИСЛОТНЫЙ НЕОН) --- */
+        .edit {
+            background: #00ff99;
+            color: #020617 !important;
+            /* Темный текст на светлом фоне лучше читается */
+            box-shadow: 5px 5px 0px #008855;
+        }
+
+        .edit:hover {
+            background: #33ffad;
+            transform: translateY(-3px) translateX(-3px);
+            box-shadow: 8px 8px 20px rgba(0, 255, 153, 0.5);
+            filter: brightness(1.2);
+        }
+
+        .edit:active {
+            transform: translateY(0) translateX(0);
+            box-shadow: 2px 2px 0px #008855;
+        }
+
+        /* Пульсация для кнопок при наведении */
+        @keyframes buttonPulse {
+            0% {
+                box-shadow: 0 0 5px rgba(56, 189, 248, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(56, 189, 248, 0.8);
+            }
+
+            100% {
+                box-shadow: 0 0 5px rgba(56, 189, 248, 0.4);
+            }
+        }
+
+        /* --- ОЧЕРЕДНОСТЬ ПОЯВЛЕНИЯ КАРТОЧЕК --- */
+        /* Чтобы карточки вылетали не все сразу, а по очереди */
+        .card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .card:nth-child(n+6) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes scaleUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* --- ФУТЕР --- */
+        footer {
+            margin-top: 100px;
+            background: #010409;
+            padding: 80px 8% 40px;
+            border-top: 1px solid var(--glass-border);
+            position: relative;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+
+        footer h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        footer a:hover {
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 12px;
+            opacity: 0.5;
+        }
+
+        /* --- СЕКЦИЯ ПОИСКА И ФИЛЬТРАЦИИ (CYBER-UPGRADE) --- */
+        .filter-section {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 30px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Декоративный индикатор "Active System" */
+        .filter-section::before {
+            content: "SYSTEM_READY";
+            position: absolute;
+            top: -10px;
+            left: 30px;
+            background: var(--bg-dark);
+            padding: 0 10px;
+            color: var(--accent-edit);
+            font-size: 10px;
+            letter-spacing: 2px;
+            border-left: 2px solid var(--accent-edit);
+        }
+
+        .search-container {
+            position: relative;
+            flex: 2;
+        }
+
+        /* Поле ввода поиска */
+        #searchInput {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border-radius: 15px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            outline: none;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            font-size: 14px;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #searchInput:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+            background: rgba(56, 189, 248, 0.05);
+        }
+
+        /* Иконка лупы */
+        .search-container::after {
+            content: "🔍";
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.5;
+            font-size: 18px;
+        }
+
+        /* Выпадающий список */
+        #categoryFilter {
+            flex: 1;
+            padding: 0 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            outline: none;
+            background: rgba(0, 0, 0, 0.4);
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.4s;
+            appearance: none;
+            /* Убираем стандартную стрелку */
+        }
+
+        #categoryFilter:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+
+        /* Обвертка для селекта, чтобы добавить свою стрелочку */
+        .select-custom {
+            position: relative;
+            flex: 1;
+            display: flex;
+        }
+
+        .select-custom::after {
+            content: "▼";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: var(--secondary);
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <nav>
+        <h1>TechNova</h1>
+        <ul>
+            <li>Home</li>
+            <li>Products</li>
+            <li>About</li>
+            <li>Contact</li>
+        </ul>
+        <div class="nav-extra">
+            <button class="login-btn">Account</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h2>Future Tech Store</h2>
+        <p>Discover the latest gadgets and innovations...</p>
+    </section>
+
+    <section class="filter-section">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Scan database for products...">
+        </div>
+
+        <div class="select-custom">
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Neural-Link">Neural-Links</option>
+                <option value="Hardware">Hardware</option>
+                <option value="Software">Software</option>
+            </select>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <form id="form">
+            <h3>Data Input Terminal</h3>
+            <input id="name" type="text" placeholder="Product name" required>
+            <input id="price" type="number" placeholder="Price" required>
+            <input id="category" type="text" placeholder="Category" required>
+            <input id="image" placeholder="Image URL (Direct link)" required>
+            <button type="submit">Add Product</button>
+        </form>
+    </section>
+
+    <section class="products" id="products"></section>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <h3>TechNova</h3>
+                <p>Leading the way in future electronics and innovative smart gadgets for your home.</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="#">Shop All</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Support Center</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>Email: info@technova.com</p>
+                <p>Phone: +998 90 123 45 67</p>
+                <p>Tashkent, UZ</p>
+            </div>
+            <div>
+                <h3>Follow Us</h3>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+        <p class="copyright">© 2026 TechNova Store. Built with Passion & Tech.</p>
+    </footer>
+
+    <script src="./main.js"></script>
+</body>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+    particlesJS("particles-js", {
+        "particles": {
+            "number": { "value": 100, "density": { "enable": true, "value_area": 800 } },
+            "color": { "value": "#ffffff" },
+            "shape": { "type": "circle" },
+            "opacity": { "value": 0.5, "random": true },
+            "size": { "value": 3, "random": true },
+            "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.1, "width": 1 },
+            "move": { "enable": true, "speed": 1.5, "direction": "none", "random": true, "out_mode": "out" }
+        }
+    });
+</script>
+
+</html>
